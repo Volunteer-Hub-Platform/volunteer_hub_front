@@ -1,299 +1,325 @@
-# 🌍 Volunteer Hub - Frontend
+# Volunteer Hub - Frontend
 
-**Volunteer Hub** is a JavaScript frontend project that connects volunteers with organizations offering community activities.
+Volunteer Hub connects volunteers with organizations offering community activities. It provides a place to discover opportunities, review activity details, register for activities, manage volunteer profiles, and manage NGO activities.
 
-It provides a central platform where volunteers can discover opportunities, review activity details, register for activities, and manage their profiles. NGOs can publish activities and manage volunteer applications.
+This README describes the frontend implementation delivered in this folder. It connects to the Express/PostgreSQL API in the sibling `backend/` folder.
 
-> **Note:** This repository contains the frontend prototype. Backend APIs, MySQL database, real authentication, and administrator workflows are not implemented yet.
+## Project Information
 
----
+- Project title: Volunteer Hub
+- Team: G3
+- Team leader: BOREY MOEUN
+- Frontend team member: Tata Tha
+- Backend team member: SA EM SROMEM
+- Follow-up teacher: MENGHEANG PHO
+- WEP Generation: 2027C
 
-## 📌 Project Information
+## Team Members and Roles
 
-| Information | Details |
-|---|---|
-| Project Title | Volunteer Hub |
-| Team | G3 |
-| Team Leader | BOREY MOEUN |
-| Frontend Developer | Tata Tha |
-| Backend Developer | SA EM SROMEM |
-| Follow-up Teacher | MENGHEANG PHO |
-| WEP Generation | 2027C |
-
-## 👥 Team Members and Roles
-
-| Member | Role | Responsibilities |
+| Member | Primary Role | Main Responsibilities |
 |---|---|---|
-| BOREY MOEUN | Team Leader / DevOps | Team coordination, GitHub, CI/CD, deployment and integration |
-| SA EM SROMEM | Backend Developer | Node.js, Express.js, MySQL, APIs and authentication |
-| Tata Tha | Frontend Developer | UI/UX, HTML, CSS, JavaScript, Bootstrap and responsive design |
+| BOREY MOEUN | Team Leader and DevOps / Integration | Coordinate team tasks and project progress, manage the GitHub repository and branch workflow, configure GitHub Actions, support deployment and integration, and review pull requests. |
+| SA EM SROMEM | Backend Developer | Design the PostgreSQL database, implement Node.js and Express APIs, authentication, validation, registration logic, and NGO and administrator permissions. |
+| Tata Tha | Frontend Developer | Build page layouts and navigation, activity listing and search/filter interfaces, forms, responsive styles, and frontend integration with APIs. |
 
-## 🎯 Project Purpose
+These roles describe the team's main focus areas. The members share code reviews, testing, documentation, and integration work, and should understand the complete project workflow.
 
-The project is based on a survey of 22 respondents. The survey identified difficulties in finding volunteer opportunities and accessing clear activity information.
+## Purpose
 
-Volunteer Hub aims to solve these problems by providing:
+The project is based on a survey of 22 respondents. The survey showed that volunteers often find activity information across school, university, Telegram, Facebook, friends, and NGO websites. Respondents also requested clearer dates, locations, requirements, organization information, and a simpler registration process.
 
-- Centralized volunteer activity listings.
-- Search and filtering controls.
-- Clear activity details.
-- Simple registration and login interfaces.
-- Volunteer and NGO dashboards.
-- Contact form and browser-based demo data management.
+Volunteer Hub addresses these needs by providing:
 
-## ✨ Main Features
+- A central activity listing
+- Search and filtering controls
+- Clear activity detail pages
+- Activity registration and profile management backed by PostgreSQL
+- Volunteer and NGO dashboards backed by the API
+- Contact form submissions stored by the backend
+- Admin dashboard for account access, NGO verification, activity statuses, applications, and contact messages
 
-### Public Pages
-- Home page with featured activities and categories.
-- Activities listing.
-- Search and filtering by title, category, location and date.
-- Activity details.
-- Contact page with form validation.
+## Current Frontend Features
+
+### Public Experience
+
+- Single-page home with hero search, exactly eight opportunity cards, categories, NGO profiles, and statistics; labelled example cards fill any gaps in live activity data and cannot be registered for
+- Activities and NGO profiles are loaded from PostgreSQL; verified organizations display a verification badge
+- Activity details and volunteer registration are available from the home-page modal and detail page
+- NGO profile modals show information provided by each organization and current activities
+- Login and registration use backend sessions
+- Public page content uses native DOM APIs; admin table templates escape API text before rendering
 
 ### Volunteer Features
-- Registration and login demonstration.
-- Remember Me functionality.
-- Activity registration.
-- Duplicate registration prevention.
-- Volunteer profile editing.
-- Registration history.
-- Upcoming activities and completed-hour summaries.
+
+- Activity registration
+- Duplicate registration prevention
+- Volunteer profile editing
+- Registration history
+- Upcoming activity and completed-hour summaries
+- Mobile sidebar navigation
 
 ### NGO Features
-- Create new activities.
-- Edit and delete activities.
-- View published activity statistics.
-- View registered volunteers.
-- Update volunteer application statuses.
-- Manage activities using browser storage.
 
-## 🛠️ Technology Stack
+- Create, edit, and delete activities
+- View published activity statistics
+- View registered volunteer counts
+- Update volunteer application statuses
+- Show or hide registered volunteers
+- Persist activities and applicant status in PostgreSQL
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling and responsive layouts |
-| JavaScript | Frontend functionality |
-| Bootstrap 5.3.3 | Responsive UI components |
-| Bootstrap Icons | Website icons |
-| localStorage | Demo data persistence |
-| sessionStorage | Temporary login sessions |
-| Git & GitHub | Version control and collaboration |
+### Current Demo Limitations
 
-## 🚀 Getting Started
+The MVP does not currently include:
 
-No package installation is required.
+- Real email or notification delivery
+- Production data protection
 
-### 1. Clone the Repository
+Use test data until production security and privacy controls are in place.
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+## Technology Stack
 
-### 2. Open the Project
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5.3.3
+- Bootstrap Icons
+- Node.js and Express API (see [backend setup](../backend/README.md))
+- PostgreSQL
+- Fetch API with HTTP-only session cookies
 
-```bash
-cd volunteer-hub
-```
+## Getting Started
 
-### 3. Run with VS Code Live Server
+Install and start the backend first using the instructions in [backend/README.md](../backend/README.md). Set `FRONTEND_ORIGIN` there to the exact URL used to serve this frontend.
 
-1. Open the project in Visual Studio Code.
+### Run with VS Code Live Server
+
+1. Open this folder in Visual Studio Code.
 2. Install the Live Server extension.
 3. Right-click `index.html`.
 4. Select **Open with Live Server**.
+5. Use the address opened by Live Server, usually `http://127.0.0.1:5500`.
 
-Your website will usually open at:
+### Run with a Simple Local Server
 
-```text
-http://127.0.0.1:5500
-```
-
-### Alternative: Python Local Server
+From this folder, run:
 
 ```bash
 python -m http.server 5500
 ```
 
-Open:
+Then open:
 
 ```text
-http://localhost:5500/index.html
+http://127.0.0.1:5500/index.html
 ```
 
-## 🔐 Demo Account
+Some browsers restrict JavaScript features or storage when HTML files are opened directly with `file://`. A local HTTP server is recommended.
 
-**Volunteer Login**
+## Authentication Status
+
+Volunteers and NGOs can register and log in. Passwords are hashed by the backend, and login sessions are stored in PostgreSQL and sent in HTTP-only cookies.
+
+## Data Persistence
+
+Accounts, organizations, activities, applications, and contact submissions are stored in PostgreSQL. There are no seeded demo accounts or activities; register an NGO and publish an activity to begin.
+
+## Project Structure
 
 ```text
-Email: volunteer@hub.demo
-Password: volunteer123
+frontend/
+|-- index.html                    # Home page
+|-- page/
+|   |-- activities.html           # API-backed activity listing
+|   |-- activity-details.html     # API-backed activity details
+|   |-- login.html                # Login form
+|   |-- register.html             # Volunteer/NGO registration form
+|   |-- volunteer-dashboard.html # Volunteer dashboard
+|   |-- ngo-dashboard.html        # NGO dashboard
+|   |-- admin-dashboard.html      # Admin dashboard
+|   `-- contact.html              # Contact form
+|-- css/
+|   |-- style.css                 # Shared Bootstrap customization
+|   |-- home.css                  # Home page
+|   |-- activities.css            # Activity listing
+|   |-- activity-details.css      # Activity details
+|   |-- auth.css                  # Authentication pages
+|   |-- volunteer-dashboard.css   # Volunteer dashboard
+|   |-- ngo-dashboard.css         # NGO dashboard
+|   |-- admin-dashboard.css       # Admin dashboard
+|   `-- contact.css               # Contact page
+|-- js/
+|   |-- main.js                   # Home page behavior
+|   |-- activities.js             # Search and filters
+|   |-- activity-details.js       # Activity detail and registration
+|   |-- api.js                    # Shared API client
+|   |-- auth.js                   # Login and registration
+|   |-- volunteer-dashboard.js    # Volunteer dashboard
+|   |-- ngo-dashboard.js          # NGO dashboard
+|   |-- admin-dashboard.js        # Admin dashboard
+|   `-- contact.js                # Contact form and DOM construction
+|-- images/
+|   |-- hero-volunteer.png
+|   |-- photogroup.jpg
+|   `-- volunteer-hub-c3.png
+`-- README.md
 ```
 
-Users can also register new demo accounts through `register.html`.
+## Core User Workflows
 
-> Do not use real passwords or sensitive personal information because this is a frontend demonstration.
+### Volunteer
 
-## 📂 Project Structure
+1. Open the home or activities page.
+2. Search or filter for an opportunity.
+3. Open an activity and review its details.
+4. Submit an activity application.
+5. Open the volunteer dashboard to view the registration and profile.
+
+### NGO
+
+1. Open `ngo-dashboard.html`.
+2. Create an activity by completing the activity form.
+3. Edit or delete published activities.
+4. Open an activity's volunteer list.
+5. Update each volunteer's status.
+
+### Contact
+
+1. Open `contact.html`.
+2. Enter name, email, subject, and a message.
+3. Submit the form.
+4. Correct validation errors if the browser reports any.
+5. Confirm that the message was saved successfully.
+
+### Administrator
+
+1. Follow [backend admin setup](../backend/README.md#create-the-first-admin) to create the first admin account.
+2. Log in using that account; admins are redirected to `admin-dashboard.html`.
+3. Use the dashboard tabs to search users, verify organizations, moderate activity status, update applications and volunteer hours, and mark contact messages handled.
+4. Run `npm run db:migrate` in the backend after updating the project to add the admin management fields.
+
+## MVP Scope
+
+The MVP includes:
+
+- Login and registration
+- Activity listing
+- Search and filters
+- Activity details
+- Online registration
+- Volunteer registration history
+- NGO activity and applicant management
+- Contact form
+- Admin account, organization, activity, application, and message management
+
+Optional features planned for later implementation include:
+
+- In-platform notifications
+- Participation history and certificates
+- Reviews and moderation
+- Skill profiles and interest matching
+- Activity reports and statistics
+
+## Architecture
 
 ```text
-volunteer-hub/
-│
-├── index.html
-├── activities.html
-├── activity-details.html
-├── login.html
-├── register.html
-├── volunteer-dashboard.html
-├── ngo-dashboard.html
-├── contact.html
-│
-├── css/
-│   ├── style.css
-│   ├── home.css
-│   ├── activities.css
-│   ├── activity-details.css
-│   ├── auth.css
-│   ├── volunteer-dashboard.css
-│   ├── ngo-dashboard.css
-│   └── contact.css
-│
-├── js/
-│   ├── main.js
-│   ├── activities.js
-│   ├── activity-details.js
-│   ├── auth.js
-│   ├── volunteer-dashboard.js
-│   ├── ngo-dashboard.js
-│   └── contact.js
-│
-├── images/
-│   ├── hero-volunteer.png
-│   ├── photogroup.jpg
-│   └── volunteer-hub-c3.png
-│
-└── README.md
+Volunteer / NGO
+        |
+        v
+JavaScript Frontend
+        |
+        v
+Node.js and Express API
+        |
+        v
+PostgreSQL Database
 ```
 
-## 🔄 Core User Workflows
+The backend validates API requests, hashes passwords, checks role and ownership permissions, and uses environment-based database configuration.
 
-### Volunteer Workflow
+## Testing Checklist
 
-1. Visit the home page.
-2. Search or filter volunteer activities.
-3. Select an activity.
-4. Review activity information.
-5. Register or log in.
-6. Submit an activity registration.
-7. View registration history in the volunteer dashboard.
+### Browser and Responsive Testing
 
-### NGO Workflow
+- Test desktop and mobile widths.
+- Test navigation and mobile sidebars.
+- Test form layouts and Bootstrap validation states.
+- Test images and icon loading.
 
-1. Open the NGO dashboard.
-2. Create a new volunteer activity.
-3. Edit or delete activities.
-4. View registered volunteers.
-5. Update volunteer application statuses.
+### Authentication UI
 
-### Contact Workflow
+- Register a volunteer and NGO account, then log in and log out.
+- Confirm each role can access only its dashboard and allowed actions.
 
-1. Open the contact page.
-2. Enter contact information.
-3. Write a message.
-4. Submit the form.
-5. Receive validation feedback.
+### Activity Testing
 
-## 🧪 Testing Checklist
+- Search by title, NGO, category, and location.
+- Filter by category, location, and date.
+- Confirm that clear filters restores all results.
+- Open an activity by ID.
+- Register once and prevent duplicate registration.
+- Review the registration in the volunteer dashboard.
 
-- [ ] Test desktop and mobile responsive layouts.
-- [ ] Test website navigation.
-- [ ] Test user registration.
-- [ ] Test login and logout.
-- [ ] Test Remember Me functionality.
-- [ ] Test activity search and filters.
-- [ ] Test activity registration.
-- [ ] Test duplicate registration prevention.
-- [ ] Test volunteer dashboard.
-- [ ] Test NGO activity management.
-- [ ] Test contact form validation.
+### NGO Testing
 
-## 🔮 Future Improvements
+- Create an activity.
+- Edit an activity.
+- Delete an activity.
+- Add or review volunteer status selections.
+- Verify that statistics update after changes.
 
-The following features are planned for future development:
+### Contact Testing
 
-- Real backend API integration.
-- MySQL database integration.
-- Secure user authentication.
-- Administrator dashboard.
-- Email and in-platform notifications.
-- Volunteer participation certificates.
-- Reviews and ratings.
-- Organization verification.
-- Activity reports and statistics.
+- Submit a valid message.
+- Submit invalid or incomplete fields.
+- Verify validation feedback.
+- Confirm submitted contact messages are persisted by PostgreSQL.
 
-## 🏗️ Proposed System Architecture
+## Development and Collaboration
 
-```text
-Volunteer / NGO / Administrator
-              |
-              v
-      JavaScript Frontend
-              |
-              v
-       Node.js / Express
-              |
-              v
-         MySQL Database
-```
-
-## 🔒 Security and Privacy
-
-The current frontend prototype uses browser storage for demonstration purposes.
-
-Before production deployment, the project should implement:
-
-- Secure server-side password hashing.
-- Server-side authentication and session management.
-- Role-based access control.
-- Backend request validation.
-- SQL injection prevention.
-- Environment variables for sensitive configuration.
-- Proper personal data protection.
-
-## 📊 Survey Summary
-
-The project is based on 22 survey responses.
-
-| Survey Findings | Percentage |
-|---|---:|
-| Respondents aged 18–24 | 90.9% |
-| Respondents who were students | 95.5% |
-| Respondents with volunteering experience | 95.5% |
-| Respondents who found activity information unclear | 59.1% |
-| Respondents who did not know which organization to join | 59.1% |
-| Organizations reporting difficulty managing volunteer information | 68.2% |
-| Respondents who needed activity date and time information | 86.4% |
-
-*Note: The survey sample is limited to 22 respondents and should not be considered representative of all volunteers and NGOs.*
-
-## 🤝 Development and Collaboration
-
-Our team follows a GitHub collaboration workflow:
+The proposed team workflow is:
 
 1. Create a feature branch.
-2. Develop and test features.
-3. Commit changes with clear messages.
-4. Push changes to GitHub.
-5. Create a Pull Request.
-6. Review code and resolve conflicts.
-7. Merge approved changes.
+2. Make small commits with clear messages.
+3. Open a pull request.
+4. Request review from another team member.
+5. Resolve conflicts and pass checks.
+6. Merge only after review approval.
 
-## ❤️ Acknowledgement
+Recommended GitHub Actions checks include HTML or JavaScript syntax checks, linting, and automated tests before deployment.
 
-Volunteer Hub is developed as a JavaScript Team Project by **Team G3**, WEP Generation 2027.
+## Accessibility Notes
 
-Our goal is to make discovering and joining volunteer activities easier while helping NGOs manage their activities and volunteers more effectively.
+- Form fields use associated labels.
+- Validation feedback is displayed beside each field.
+- Status and result messages use live regions where appropriate.
+- Navigation and modal controls include `aria-*` attributes.
+- Decorative icons use `aria-hidden` where supported.
+- Reduced-motion styles reduce unwanted animations.
 
----
+## Security and Privacy Notes
 
-**Volunteer Hub – Connecting People, Creating Positive Change. 🌱**
+Use real personal information only when necessary. Passwords are hashed by the backend and session cookies are HTTP-only.
+
+Before production deployment:
+
+- Hash passwords with a secure server-side password library.
+- Implement server-side authentication and session management.
+- Restrict actions using role-based authorization.
+- Validate every request on the backend.
+- Prevent SQL injection through prepared statements or an ORM.
+- Keep secrets outside source control.
+- Collect and display only personal data that the service requires.
+
+## Survey Summary
+
+The proposal is based on 22 responses:
+
+- 90.9% were 18–24 years old.
+- 95.5% were students.
+- 95.5% had participated in volunteering.
+- 59.1% had unclear activity information.
+- 59.1% did not know which organization to join.
+- 68.2% of organizations reported difficulty managing volunteer information.
+- 86.4% needed date and time information before joining.
+
+These survey findings justify the project direction, but the survey sample is limited and should not be treated as representative of every volunteer or NGO.
