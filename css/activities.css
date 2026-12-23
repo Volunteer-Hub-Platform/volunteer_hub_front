@@ -1,0 +1,34 @@
+/* Feature 2-3: Activities listing and filters */
+body { background: #f8fafc; }
+
+main > .card { border: 1px solid #e2e8f0; }
+
+.input-group-text {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #64748b;
+}
+
+#activityGrid .card {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#activityGrid .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.12) !important;
+}
+
+#activityGrid .card-img-top { background: #e2e8f0; }
+
+#activityGrid .card-body { padding: 1.35rem; }
+
+#activityGrid .btn-outline-primary { white-space: nowrap; }
+
+#noResults { border-color: #cbd5e1 !important; }
+
+@media (max-width: 575px) {
+  main.container { padding-left: 1rem; padding-right: 1rem; }
+  #activityGrid .card-img-top { height: 190px !important; }
+}
