@@ -1,0 +1,563 @@
+/*
+ * Styles for the Volunteer Hub interface.
+ * Keep shared rules in style.css; this file contains page-specific overrides.
+ */
+
+/* Home-page hero and search area. */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 0;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.09), transparent 28%),
+    linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+}
+
+.eyebrow {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  color: var(--primary);
+  background: #eaf1ff;
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hero-title {
+  max-width: 650px;
+  margin: 1.25rem 0;
+  font-size: clamp(3rem, 6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 850;
+}
+
+.hero-title span { color: var(--primary); }
+
+.hero-text {
+  max-width: 590px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.hero-search {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  max-width: 660px;
+  margin-top: 2rem;
+  padding: 0.55rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+}
+
+.hero-search > i { margin-left: 0.7rem; color: #94a3b8; }
+
+.hero-search input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0.55rem;
+  color: var(--dark);
+}
+
+.hero-trust { display: flex; align-items: center; gap: 0.8rem; }
+
+.hero-trust p { margin: 0; font-size: 0.9rem; line-height: 1.35; }
+
+.hero-trust p span { color: var(--muted); }
+
+.avatar-stack { display: flex; }
+
+.avatar-stack span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  margin-left: -8px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: var(--primary);
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.avatar-stack span:first-child { margin-left: 0; background: #bfdbfe; }
+.avatar-stack span:last-child { background: #dcfce7; color: var(--green); }
+
+.hero-visual { position: relative; min-height: 520px; }
+
+.hero-image {
+  position: absolute;
+  inset: 0 0 0 8%;
+  display: block;
+  width: 92%;
+  min-height: 520px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 8px solid #fff;
+  background:
+    url("../images/volunteer-hub-c3.png") center/contain no-repeat,
+    #eef6ff;
+  box-shadow: 0 30px 70px rgba(37, 99, 235, 0.18);
+  overflow: hidden;
+  animation: hero-photo-float 5s ease-in-out infinite;
+}
+.impact-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 180px;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 16px 35px rgba(15, 23, 42, 0.16);
+}
+
+.impact-card-top { top: 54%; left: -5%; z-index: 3; }
+.impact-card-bottom { right: -3%; bottom: 10%; z-index: 3; }
+
+.impact-card div { display: grid; }
+.impact-card strong { font-size: 1.15rem; }
+.impact-card small { color: var(--muted); }
+
+.impact-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.impact-icon.green { color: var(--green); background: #dcfce7; }
+
+@keyframes hero-photo-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.25deg); }
+}
+
+/* Featured activity card grid and card content. */
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: #fff;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#featuredActivities {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  margin: 0;
+}
+
+#featuredActivities > [class*="col-"] {
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+
+.activity-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.11); }
+
+.activity-card-cover {
+  position: relative;
+  height: 180px;
+}
+
+.activity-card-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.activity-card-logo {
+  position: absolute;
+  bottom: -42px;
+  left: 1.15rem;
+  z-index: 1;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  place-items: center;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.18);
+}
+
+.activity-card-logo .ngo-logo,
+.activity-card-logo .ngo-logo-image {
+  margin: 0;
+}
+
+.activity-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 3.25rem 1.25rem 1.25rem;
+}
+
+.activity-card .category {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ngo-partner-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.ngo-logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.65rem;
+  border-radius: 50%;
+  background: #eaf1ff;
+  color: var(--primary);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.ngo-logo-image {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.65rem;
+  object-fit: contain;
+}
+
+.ngo-logo-image-large {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+}
+
+.ngo-logo-image-small {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+}
+
+.ngo-logo-large {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.ngo-logo-small {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.ngo-logo-environment { color: #15803d; background: #dcfce7; }
+.ngo-logo-education { color: #1d4ed8; background: #dbeafe; }
+.ngo-logo-food { color: #c2410c; background: #ffedd5; }
+.ngo-logo-health { color: #be123c; background: #ffe4e6; }
+.ngo-logo-animals { color: #7e22ce; background: #f3e8ff; }
+.ngo-logo-community { color: #0e7490; background: #cffafe; }
+.ngo-logo-default { color: #475569; background: #e2e8f0; }
+
+.ngo-logo-caption {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.ngo-partner-card p { color: var(--muted); }
+
+.ngo-profile-status {
+  margin-top: auto;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.ngo-profile-status.verified { color: #15803d; }
+
+.ngo-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #eff6ff, #f8fafc);
+}
+
+.ngo-profile-section {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.ngo-profile-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+}
+
+.ngo-profile-facts dt { color: var(--muted); font-size: 0.82rem; }
+.ngo-profile-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+.ngo-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ngo-profile-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.ngo-profile-link.text-muted { cursor: default; }
+
+.activity-detail-ngo {
+  border-left: 4px solid var(--primary);
+  background: #f8fafc;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+}
+
+.activity-card h3 { margin: 0.45rem 0; font-size: 1.25rem; font-weight: 800; }
+.activity-card .ngo { color: var(--muted); font-size: 0.9rem; }
+
+.ngo-name-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ngo-name-button:hover { color: #1d4ed8; }
+
+.activity-meta {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1rem 0;
+  color: #475569;
+  font-size: 0.88rem;
+}
+
+.activity-meta i { color: var(--primary); margin-right: 0.35rem; }
+
+.activity-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.volunteer-count { color: var(--muted); font-size: 0.82rem; }
+.search-status { min-height: 1.5rem; color: var(--muted); margin-bottom: 1rem; }
+
+.empty-state {
+  padding: 4rem 1rem;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 1rem;
+  background: var(--background);
+}
+
+.empty-state i { font-size: 2.5rem; color: var(--primary); }
+.empty-state h3 { margin-top: 0.75rem; }
+
+/* Volunteer category buttons and cause exploration. */
+.categories-section { background: var(--background); }
+
+.category-button {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: #fff;
+  padding: 1.5rem 0.75rem;
+  color: var(--dark);
+  transition: 180ms ease;
+}
+
+.category-button:hover,
+.category-button.active {
+  color: #fff;
+  border-color: var(--primary);
+  background: var(--primary);
+  transform: translateY(-4px);
+}
+
+.category-button i { display: block; font-size: 1.8rem; margin-bottom: 0.55rem; }
+.category-symbol {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.category-button span { font-weight: 700; }
+
+/* "How it works" steps, statistics, CTA, and footer. */
+.steps { position: relative; }
+
+.step-card {
+  position: relative;
+  height: 100%;
+  padding: 2.2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: #fff;
+  text-align: center;
+}
+
+.step-number {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  color: #dbeafe;
+  font-size: 2.25rem;
+  font-weight: 850;
+}
+
+.step-icon {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  color: var(--primary);
+  background: #eaf1ff;
+  font-size: 1.8rem;
+}
+
+.step-card h3 { font-size: 1.25rem; font-weight: 800; }
+.step-card p { color: var(--muted); margin: 0; }
+
+.stats-section { padding: 4.5rem 0; color: #fff; background: var(--primary); }
+.stats-section strong { display: block; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1; }
+.stats-section span { display: block; margin-top: 0.55rem; opacity: 0.85; }
+
+.cta-section { padding: 5rem 0; }
+
+.cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 3.5rem;
+  color: #fff;
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.92) 0%, rgba(29, 78, 216, 0.78) 48%, rgba(37, 99, 235, 0.35) 100%),
+    url("../images/hero-volunteer.png") center 38%/cover no-repeat;
+  overflow: hidden;
+}
+
+.cta-card h2 { margin-bottom: 0.35rem; }
+.cta-card p { margin: 0; opacity: 0.85; }
+
+.footer { padding: 4.5rem 0 1.5rem; color: #cbd5e1; background: #0f172a; }
+.footer h3 { color: #fff; font-size: 1rem; margin-bottom: 1rem; }
+.footer a:not(.navbar-brand) { display: block; color: #94a3b8; margin-bottom: 0.55rem; }
+.footer p { margin-bottom: 0.55rem; }
+.footer-text { max-width: 400px; margin: 1.25rem 0; }
+.social-links { display: flex; gap: 0.65rem; }
+.social-links a { width: 36px; height: 36px; display: grid !important; place-items: center; border-radius: 50%; background: #1e293b; }
+.footer-bottom { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #334155; text-align: center; font-size: 0.85rem; }
+
+@media (max-width: 575.98px) {
+  .ngo-profile-facts { grid-template-columns: 1fr; }
+  .ngo-profile-header { align-items: flex-start; }
+}
+
+@media (max-width: 991px) {
+  .hero-section { padding: 4rem 0; }
+  .hero-visual { min-height: 450px; }
+  .cta-card { align-items: flex-start; flex-direction: column; }
+  .hero-image { width: 92%; min-height: 450px; }
+  #featuredActivities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 575px) {
+  .hero-section { padding: 3.25rem 0; }
+  .hero-title { font-size: 3rem; }
+  .hero-search { grid-template-columns: 1fr auto; }
+  .hero-search > i { display: none; }
+  .hero-search input { grid-column: 1; }
+  .hero-search .btn { grid-column: 2; }
+  .hero-visual { min-height: 380px; }
+  .hero-image { inset: 0; width: 100%; min-height: 380px; aspect-ratio: 1 / 1; }
+  .impact-card { min-width: 160px; }
+  .impact-card-top { left: 0; }
+  .impact-card-bottom { right: 0; }
+  .cta-card { padding: 2rem; }
+  #featuredActivities { grid-template-columns: 1fr; }
+}
+
+/* Final polish for cards and page sections */
+.activity-card,
+.category-button,
+.step-card {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.category-button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 3px;
+}
+
+.footer .social-links a {
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.footer .social-links a:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 767px) {
+  .section-space { padding: 4rem 0; }
+  .section-heading { margin-bottom: 2rem; }
+  .stats-section { padding: 3.5rem 0; }
+  .stats-section .col-6 { margin-bottom: 1.25rem; }
+  .footer { text-align: left; }
+}
+
