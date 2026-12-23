@@ -1,0 +1,161 @@
+.admin-page {
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+.admin-topbar {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-topbar .container { min-height: 70px; }
+
+.admin-identity {
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.admin-identity i { color: #2563eb; }
+
+.admin-main { max-width: 1240px; }
+
+.metric-card {
+  height: 100%;
+  padding: 1.15rem;
+  border: 1px solid #e7edf5;
+  border-radius: 0.9rem;
+  background: #fff;
+}
+
+.metric-card[data-go-tab] {
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.metric-card[data-go-tab]:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 0.5rem 1.5rem rgba(15, 23, 42, 0.08);
+}
+
+.metric-label {
+  display: block;
+  color: #64748b;
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+.metric-value {
+  display: block;
+  margin-top: 0.25rem;
+  color: #0f172a;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.metric-icon {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 0.75rem;
+  color: #1d4ed8;
+  background: #eff6ff;
+  font-size: 1.2rem;
+}
+
+.admin-panel { overflow: hidden; border-radius: 1rem; }
+
+.admin-tabs-wrap {
+  overflow-x: auto;
+  border-bottom: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.admin-tabs {
+  display: flex;
+  min-width: max-content;
+  padding: 0 1rem;
+}
+
+.admin-tab {
+  padding: 1rem 0.85rem 0.85rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: #64748b;
+  background: transparent;
+  font-weight: 700;
+}
+
+.admin-tab:hover,
+.admin-tab.active {
+  color: #1d4ed8;
+}
+
+.admin-tab.active { border-bottom-color: #2563eb; }
+
+.admin-tab i { margin-right: 0.25rem; }
+
+.admin-search { width: min(100%, 380px); }
+.admin-search .form-control { min-width: 0; }
+.admin-search .btn { flex: 0 0 auto; }
+
+.admin-filter {
+  width: min(100%, 220px);
+}
+
+.admin-table-wrap {
+  min-height: 180px;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.admin-table-wrap table { min-width: 760px; }
+.admin-table-wrap th {
+  color: #64748b;
+  background: #f8fafc;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-table-wrap td { vertical-align: middle; }
+.admin-table-wrap .form-select,
+.admin-table-wrap .form-control { min-width: 110px; min-height: 38px; }
+.admin-table-wrap .form-control[type="number"] { width: 90px; }
+.admin-table-wrap .message-preview { min-width: 220px; max-width: 360px; white-space: normal; }
+
+.status-pill {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  color: #334155;
+  background: #f1f5f9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-pill.active,
+.status-pill.verified,
+.status-pill.published,
+.status-pill.approved,
+.status-pill.completed,
+.status-pill.handled { color: #166534; background: #dcfce7; }
+
+.status-pill.inactive,
+.status-pill.cancelled,
+.status-pill.rejected,
+.status-pill.unhandled { color: #991b1b; background: #fee2e2; }
+
+.status-pill.pending { color: #92400e; background: #fef3c7; }
+
+@media (max-width: 575.98px) {
+  .admin-identity { display: none; }
+  .admin-search { width: 100%; }
+  .metric-value { font-size: 1.55rem; }
+}
