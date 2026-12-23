@@ -1,0 +1,282 @@
+/*
+ * Styles for the Volunteer Hub interface.
+ * Keep shared rules in style.css; this file contains page-specific overrides.
+ */
+
+/* Volunteer dashboard shell and fixed navigation sidebar. */
+.dashboard-shell { min-height: 100vh; background: #f8fafc; }
+
+.dashboard-sidebar {
+  position: fixed;
+  z-index: 1040;
+  inset: 0 auto 0 0;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  background: #fff;
+  border-right: 1px solid #e2e8f0;
+  transition: transform 180ms ease;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #1f2937;
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0 0.5rem 2.25rem;
+}
+
+.sidebar-brand .brand-logo { width: 36px; height: 36px; flex-basis: 36px; }
+
+.sidebar-nav { display: grid; gap: 0.35rem; }
+
+.sidebar-nav a,
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border: 0;
+  border-radius: 0.65rem;
+  color: #64748b;
+  background: transparent;
+  font-weight: 600;
+  text-align: left;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.logout-button { margin-top: auto; color: #dc2626; cursor: pointer; }
+
+.dashboard-main { margin-left: 250px; min-height: 100vh; }
+
+/* Header, profile summary, and welcome area. */
+.dashboard-header {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2.5rem;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-header h1 { margin: 0; font-size: 1.65rem; font-weight: 800; }
+
+.header-avatar {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 50%;
+  color: #fff;
+  background: #2563eb;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.header-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.55rem;
+  background: #fff;
+  font-size: 1.35rem;
+}
+
+.dashboard-content { padding: 2.5rem; }
+
+.profile-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.profile-avatar {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  font-size: 1.5rem;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-extra { display: flex; gap: 0.35rem; align-items: center; color: #64748b; margin: 0.2rem 0 0; }
+#profileBio { color: #64748b; margin-top: 0.5rem; }
+
+.profile-label { color: #2563eb; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+.profile-details h2 { margin: 0.15rem 0 0; font-size: 1.35rem; font-weight: 800; }
+.profile-details p { margin: 0.15rem 0; color: #64748b; }
+.profile-location i { color: #2563eb; margin-right: 0.25rem; }
+
+/* Registration statistics and community-impact card. */
+.stat-card {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.15rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.stat-card strong { display: block; font-size: 1.55rem; line-height: 1; }
+.stat-card span { color: #64748b; font-size: 0.78rem; }
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.7rem;
+  font-size: 1.2rem;
+}
+
+.stat-icon.blue { color: #2563eb; background: #dbeafe; }
+.stat-icon.green { color: #16a34a; background: #dcfce7; }
+.stat-icon.amber { color: #d97706; background: #fef3c7; }
+
+.impact-card {
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  color: #fff;
+  background: linear-gradient(145deg, #2563eb, #1d4ed8);
+  text-align: center;
+}
+
+.impact-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; opacity: 0.85; }
+
+.impact-ring {
+  width: 130px;
+  height: 130px;
+  display: grid;
+  place-items: center;
+  margin: 1.25rem auto;
+  border: 12px solid rgba(255,255,255,0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  font-size: 1.45rem;
+}
+
+.impact-card p { margin: 0; opacity: 0.85; }
+/* Upcoming activity and registration history sections. */
+.dashboard-section { margin-top: 3.25rem; }
+
+.section-title-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-title-row h2 { margin: 0.15rem 0 0; font-size: 1.45rem; font-weight: 800; }
+
+.registration-list { display: grid; gap: 0.85rem; }
+
+.registration-card {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.date-badge {
+  height: 62px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border-radius: 0.65rem;
+  color: #2563eb;
+  background: #eff6ff;
+  line-height: 1.05;
+}
+
+.date-badge strong { font-size: 1.35rem; }
+.date-badge span { font-size: 0.7rem; text-transform: uppercase; }
+.registration-card h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.registration-card p { margin: 0.15rem 0 0; color: #64748b; font-size: 0.86rem; }
+
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status-confirmed { color: #15803d; background: #dcfce7; }
+.status-approved { color: #15803d; background: #dcfce7; }
+.status-pending { color: #a16207; background: #fef9c3; }
+.status-completed { color: #1d4ed8; background: #dbeafe; }
+.status-rejected { color: #b91c1c; background: #fee2e2; }
+.status-cancelled { color: #b91c1c; background: #fee2e2; }
+
+.registration-table { overflow: hidden; border: 1px solid #e2e8f0; border-radius: 0.85rem; background: #fff; }
+.registration-table th { color: #64748b; background: #f8fafc; font-size: 0.78rem; }
+.registration-table td { color: #334155; }
+
+/* Empty state and logout modal styling. */
+.empty-dashboard {
+  padding: 2.25rem 1rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.85rem;
+  background: #fff;
+  text-align: center;
+  color: #64748b;
+}
+
+.logout-modal-icon { color: #dc2626; font-size: 2.25rem; }
+
+@media (max-width: 991px) {
+  .dashboard-sidebar { transform: translateX(-100%); box-shadow: 12px 0 35px rgba(15,23,42,0.15); }
+  .dashboard-sidebar.open { transform: translateX(0); }
+  .dashboard-main { margin-left: 0; }
+  .dashboard-header { padding: 1.25rem; }
+  .dashboard-content { padding: 1.5rem 1.25rem; }
+}
+
+@media (max-width: 575px) {
+  .profile-card { grid-template-columns: 1fr; text-align: center; }
+  .profile-avatar { margin: auto; }
+  .profile-card .btn { width: 100%; }
+  .registration-card { grid-template-columns: 60px 1fr; }
+  .registration-card .status-badge { grid-column: 2; width: fit-content; }
+  .section-title-row { align-items: start; flex-direction: column; }
+}
