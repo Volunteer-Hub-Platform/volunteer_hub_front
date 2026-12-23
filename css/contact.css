@@ -1,0 +1,21 @@
+/* Feature 8: Contact Us */
+body { background: #f8fafc; }
+
+main header h1 { letter-spacing: -0.03em; }
+
+main aside .card,
+main .row > .col-lg-8 .card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 1rem;
+}
+
+main aside a.text-muted { word-break: break-word; }
+
+textarea.form-control { resize: vertical; min-height: 150px; }
+
+#contactMessage { margin-bottom: 1.25rem; }
+
+@media (max-width: 575px) {
+  main header { text-align: left !important; }
+  main .card-body { padding: 1.25rem !important; }
+}
